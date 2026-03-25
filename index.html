@@ -1,0 +1,2894 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>After Hours - Pure Veg Restaurant | Chennai</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2d6a4f;
+            --primary-dark: #1b4332;
+            --primary-light: #52b788;
+            --accent: #d4a843;
+            --accent-light: #f0d68a;
+            --dark: #1a1a2e;
+            --dark-light: #16213e;
+            --cream: #fefae0;
+            --white: #ffffff;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #ced4da;
+            --gray-500: #adb5bd;
+            --gray-600: #6c757d;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--gray-800);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--white);
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-content {
+            text-align: center;
+        }
+
+        .preloader-content h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--accent);
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .preloader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(212, 168, 67, 0.2);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.4s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 12px 0;
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transform: rotate(-5deg);
+        }
+
+        .nav-logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .nav-logo-text span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--accent), #c4952e) !important;
+            color: var(--dark) !important;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600 !important;
+            transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 168, 67, 0.4);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 2.5px;
+            background: var(--white);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.85), rgba(27, 67, 50, 0.8)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900"><rect fill="%231a1a2e" width="1440" height="900"/><g fill-opacity="0.05"><circle fill="%23d4a843" cx="200" cy="300" r="150"/><circle fill="%2352b788" cx="800" cy="500" r="200"/><circle fill="%23d4a843" cx="1200" cy="200" r="180"/></g></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(82, 183, 136, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(212, 168, 67, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(212, 168, 67, 0.05) 0%, transparent 70%);
+        }
+
+        .hero-floating {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-floating:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; }
+        .hero-floating:nth-child(2) { top: 60%; left: 85%; animation-delay: 2s; }
+        .hero-floating:nth-child(3) { top: 80%; left: 20%; animation-delay: 4s; }
+        .hero-floating:nth-child(4) { top: 25%; left: 75%; animation-delay: 1s; font-size: 2.5rem; }
+        .hero-floating:nth-child(5) { top: 70%; left: 50%; animation-delay: 3s; font-size: 2rem; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            padding: 0 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 168, 67, 0.15);
+            border: 1px solid rgba(212, 168, 67, 0.3);
+            color: var(--accent);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 15px;
+            animation: fadeInUp 1s ease 0.7s both;
+            font-weight: 300;
+        }
+
+        .hero-cuisines {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 35px;
+            animation: fadeInUp 1s ease 0.8s both;
+            flex-wrap: wrap;
+        }
+
+        .hero-cuisines span {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .hero-cuisines .divider {
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .hero-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-bottom: 35px;
+            animation: fadeInUp 1s ease 0.9s both;
+        }
+
+        .hero-rating .stars {
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .hero-rating .rating-text {
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .hero-rating .review-count {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            animation: fadeInUp 1s ease 1s both;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #c4952e);
+            color: var(--dark);
+            box-shadow: 0 4px 20px rgba(212, 168, 67, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(212, 168, 67, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .hero-scroll a {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--gray-100);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-main {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image-main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 70%, rgba(212, 168, 67, 0.2), transparent 60%),
+                radial-gradient(circle at 70% 30%, rgba(82, 183, 136, 0.2), transparent 60%);
+        }
+
+        .about-image-emoji {
+            font-size: 8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-image-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--white);
+            padding: 20px 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-xl);
+            text-align: center;
+        }
+
+        .about-image-badge .number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .about-image-badge .label {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .about-content h2 span {
+            color: var(--primary);
+        }
+
+        .about-content p {
+            color: var(--gray-600);
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-feature-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, rgba(45, 106, 79, 0.1), rgba(82, 183, 136, 0.1));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .about-feature span {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+        }
+
+        /* Services/Highlights */
+        .highlights {
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlights::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 10%, rgba(212, 168, 67, 0.05), transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(82, 183, 136, 0.05), transparent 40%);
+        }
+
+        .highlights .section-label {
+            color: var(--accent);
+        }
+
+        .highlights .section-title {
+            color: var(--white);
+        }
+
+        .highlights .section-subtitle {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .highlight-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .highlight-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-10px);
+            border-color: rgba(212, 168, 67, 0.3);
+        }
+
+        .highlight-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(212, 168, 67, 0.2), rgba(212, 168, 67, 0.05));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .highlight-card:hover .highlight-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .highlight-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .highlight-card p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Menu Section */
+        .menu {
+            background: var(--cream);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: 2px solid var(--gray-300);
+            background: var(--white);
+            color: var(--gray-600);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .menu-tab.active,
+        .menu-tab:hover {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .menu-card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .menu-card-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .menu-card-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .tag-popular {
+            background: rgba(212, 168, 67, 0.15);
+            color: #b8860b;
+        }
+
+        .tag-chef {
+            background: rgba(45, 106, 79, 0.15);
+            color: var(--primary);
+        }
+
+        .tag-new {
+            background: rgba(239, 68, 68, 0.15);
+            color: #dc2626;
+        }
+
+        .menu-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .menu-card p {
+            color: var(--gray-500);
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .menu-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .menu-card-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .menu-card-veg {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #22c55e;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-card-veg::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+        }
+
+        .menu-note {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(45, 106, 79, 0.05);
+            border-radius: 15px;
+            border: 1px dashed rgba(45, 106, 79, 0.2);
+        }
+
+        .menu-note p {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+        }
+
+        .menu-note strong {
+            color: var(--primary);
+        }
+
+        /* Specialties Carousel */
+        .specialties {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .specialties::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 168, 67, 0.1), transparent 70%);
+            border-radius: 50%;
+        }
+
+        .specialties .section-label {
+            color: var(--accent-light);
+        }
+
+        .specialties .section-title {
+            color: var(--white);
+        }
+
+        .specialties .section-subtitle {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .specialty-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .specialty-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .specialty-card-image {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .specialty-card-content {
+            padding: 25px;
+        }
+
+        .specialty-card-content h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--white);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .specialty-card-content p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .specialty-card-content .price {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            background: var(--white);
+        }
+
+        .reviews-stats {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            margin-bottom: 60px;
+            padding: 40px;
+            background: var(--gray-100);
+            border-radius: 20px;
+        }
+
+        .review-stat {
+            text-align: center;
+        }
+
+        .review-stat .number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .review-stat .stars {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin: 5px 0;
+        }
+
+        .review-stat .label {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .review-stat-divider {
+            width: 1px;
+            height: 80px;
+            background: var(--gray-300);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .review-card {
+            background: var(--gray-100);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .review-card-quote {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 3rem;
+            color: var(--gray-300);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+        }
+
+        .review-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--white);
+            font-size: 1.1rem;
+        }
+
+        .review-card:nth-child(1) .review-avatar { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .review-card:nth-child(2) .review-avatar { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .review-card:nth-child(3) .review-avatar { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .review-card:nth-child(4) .review-avatar { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+        .review-card:nth-child(5) .review-avatar { background: linear-gradient(135deg, #fa709a, #fee140); }
+        .review-card:nth-child(6) .review-avatar { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
+
+        .review-info h4 {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1rem;
+        }
+
+        .review-info .time {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        .review-stars {
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        .review-card p {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        /* Offers Section */
+        .offers {
+            background: linear-gradient(135deg, #fef9ef, #fff7e0);
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .offer-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .offer-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .offer-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(212, 168, 67, 0.15), rgba(212, 168, 67, 0.05));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .offer-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .offer-content p {
+            color: var(--gray-500);
+            font-size: 0.85rem;
+        }
+
+        .offer-content .offer-code {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 4px 12px;
+            background: rgba(45, 106, 79, 0.1);
+            color: var(--primary);
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Info Section */
+        .info {
+            background: var(--gray-100);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .info-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .info-card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 20px;
+        }
+
+        .info-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .info-card p {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .info-card .highlight-text {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Amenities */
+        .amenities {
+            background: var(--white);
+        }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 20px;
+        }
+
+        .amenity-item {
+            text-align: center;
+            padding: 25px 15px;
+            background: var(--gray-100);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .amenity-item:hover {
+            background: var(--white);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .amenity-item .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .amenity-item span {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        /* Contact/CTA Section */
+        .contact {
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(45, 106, 79, 0.1), transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(212, 168, 67, 0.1), transparent 50%);
+        }
+
+        .contact .section-label {
+            color: var(--accent);
+        }
+
+        .contact .section-title {
+            color: var(--white);
+        }
+
+        .contact .section-subtitle {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .contact-info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-info-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(212, 168, 67, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .contact-info-text h4 {
+            color: var(--white);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .contact-info-text p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-form h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--accent);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group select {
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: var(--dark);
+            color: var(--white);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--accent), #c4952e);
+            color: var(--dark);
+            border: none;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 168, 67, 0.4);
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 0;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            background: var(--gray-200);
+            position: relative;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .map-overlay {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            background: var(--white);
+            padding: 25px 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-xl);
+            max-width: 350px;
+        }
+
+        .map-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .map-overlay p {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        .map-overlay a {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            padding: 80px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+
+        .footer-brand .logo span {
+            color: var(--accent);
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--accent);
+            color: var(--dark);
+        }
+
+        .footer-column h4 {
+            color: var(--white);
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--accent);
+        }
+
+        .footer-newsletter p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .newsletter-form button {
+            padding: 12px 20px;
+            background: var(--accent);
+            border: none;
+            border-radius: 10px;
+            color: var(--dark);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .newsletter-form button:hover {
+            background: var(--accent-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-bottom-links a {
+            color: rgba(255, 255, 255, 0.3);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(45, 106, 79, 0.4);
+        }
+
+        /* Mobile Overlay Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 26, 46, 0.98);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu-links {
+            list-style: none;
+            text-align: center;
+        }
+
+        .mobile-menu-links li {
+            margin: 20px 0;
+        }
+
+        .mobile-menu-links a {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-menu-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Scroll Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: var(--white);
+            padding: 15px 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-xl);
+            z-index: 9999;
+            transition: bottom 0.4s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            bottom: 30px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .highlights-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .specialties-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .amenities-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-image-main {
+                height: 350px;
+            }
+
+            .highlights-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .specialties-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .review-stat-divider {
+                width: 80px;
+                height: 1px;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .amenities-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-cuisines {
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .amenities-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .menu-tabs {
+                gap: 8px;
+            }
+
+            .menu-tab {
+                padding: 8px 16px;
+                font-size: 0.8rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <h2>After Hours</h2>
+            <div class="preloader-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span>✅</span>
+        <span id="toast-message">Reservation request sent!</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <div class="nav-logo-icon">🌿</div>
+                <div class="nav-logo-text">After <span>Hours</span></div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="nav-cta">Book a Table</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-menu-links">
+            <li><a href="#home" onclick="closeMobile()">Home</a></li>
+            <li><a href="#about" onclick="closeMobile()">About</a></li>
+            <li><a href="#menu" onclick="closeMobile()">Menu</a></li>
+            <li><a href="#reviews" onclick="closeMobile()">Reviews</a></li>
+            <li><a href="#offers" onclick="closeMobile()">Offers</a></li>
+            <li><a href="#contact" onclick="closeMobile()">Contact</a></li>
+            <li><a href="#contact" onclick="closeMobile()">Book a Table</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-floating">🍃</div>
+        <div class="hero-floating">🌿</div>
+        <div class="hero-floating">🍽️</div>
+        <div class="hero-floating">✨</div>
+        <div class="hero-floating">🌱</div>
+
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Open Now · Closes 4 AM
+            </div>
+            <h1>Where <span class="highlight">Late Nights</span> Meet <span class="highlight">Pure Veg</span> Delights</h1>
+            <p class="hero-subtitle">Chennai's finest pure vegetarian restaurant serving authentic North Indian, South Indian, Chinese & Continental cuisine — till the wee hours.</p>
+            <div class="hero-cuisines">
+                <span>North Indian</span>
+                <span class="divider"></span>
+                <span>South Indian</span>
+                <span class="divider"></span>
+                <span>Chinese</span>
+                <span class="divider"></span>
+                <span>Continental</span>
+                <span class="divider"></span>
+                <span>Beverages</span>
+            </div>
+            <div class="hero-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-text">4.6</span>
+                <span class="review-count">(106 reviews)</span>
+            </div>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">🍽️ Explore Menu</a>
+                <a href="#contact" class="btn btn-secondary">📞 Reserve a Table</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <a href="#about">▼</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image animate-on-scroll">
+                    <div class="about-image-main">
+                        <span class="about-image-emoji">🍛</span>
+                    </div>
+                    <div class="about-image-badge">
+                        <div class="number">4.6</div>
+                        <div class="label">Google Rating</div>
+                    </div>
+                </div>
+                <div class="about-content animate-on-scroll">
+                    <span class="section-label">Our Story</span>
+                    <h2>Authentic Flavors, <span>Pure Vegetarian</span></h2>
+                    <p>Welcome to <strong>After Hours</strong> — Chennai's beloved late-night pure vegetarian haven nestled in the vibrant lanes of Sowcarpet and Chindatripet. We believe that great food shouldn't have a curfew.</p>
+                    <p>From sizzling North Indian thalis to comforting South Indian specialties, our chefs craft every dish with love, fresh ingredients, and time-honored recipes that celebrate India's rich culinary heritage.</p>
+                    <p>Whether you're craving a midnight Daal Baati or a late-night dosa, we're here to serve you with warmth and the finest vegetarian cuisine — <strong>open until 4 AM</strong>.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="about-feature-icon">🌱</div>
+                            <span>100% Pure Veg</span>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">🕐</div>
+                            <span>Open Till 4 AM</span>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">🏷️</div>
+                            <span>Jain Options</span>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">🌿</div>
+                            <span>Vegan Friendly</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section class="highlights">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-label">Why Choose Us</span>
+                <h2 class="section-title">An Experience Like No Other</h2>
+                <p class="section-subtitle">More than just food — we create memorable dining moments</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="highlights-grid">
+                <div class="highlight-card animate-on-scroll">
+                    <div class="highlight-icon">🌙</div>
+                    <h3>Late Night Dining</h3>
+                    <p>Open till 4 AM — perfect for night owls, late workers, and anyone craving quality vegetarian food after hours.</p>
+                </div>
+                <div class="highlight-card animate-on-scroll">
+                    <div class="highlight-icon">👨‍🍳</div>
+                    <h3>Expert Chefs</h3>
+                    <p>Our skilled chefs bring authentic flavors from across India, making every dish a masterpiece of vegetarian cuisine.</p>
+                </div>
+                <div class="highlight-card animate-on-scroll">
+                    <div class="highlight-icon">🎵</div>
+                    <h3>Live Music</h3>
+                    <p>Enjoy live music performances while savoring your meal in our cozy and vibrant atmosphere.</p>
+                </div>
+                <div class="highlight-card animate-on-scroll">
+                    <div class="highlight-icon">🚗</div>
+                    <h3>Free Parking</h3>
+                    <p>Complimentary parking lot and street parking available so you can dine worry-free.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-label">Our Menu</span>
+                <h2 class="section-title">Taste the Extraordinary</h2>
+                <p class="section-subtitle">Handcrafted dishes made with the freshest ingredients and authentic spices</p>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="menu-tabs animate-on-scroll">
+                <button class="menu-tab active" data-tab="all">All</button>
+                <button class="menu-tab" data-tab="north">North Indian</button>
+                <button class="menu-tab" data-tab="south">South Indian</button>
+                <button class="menu-tab" data-tab="chinese">Chinese</button>
+                <button class="menu-tab" data-tab="continental">Continental</button>
+                <button class="menu-tab" data-tab="beverages">Beverages</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <div class="menu-card animate-on-scroll" data-category="north">
+                    <div class="menu-card-header">
+                        <span class="menu-card-emoji">🍛</span>
+                        <span class="menu-card-tag tag-popular">⭐ Popular</span>
+                    </div>
+                    <h3>Royal Paneer Butter Masala</h3>
+                    <p>Creamy tomato-based curry with soft paneer cubes, infused with aromatic spices and butter</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">₹280</span>
+                        <div class="menu-card-veg"></div>
+                    </div>
+                </div>
+                <div class="menu-card animate-on-scroll" data-category="north">
+                    <div class="menu-card-header">
+                        <span class="menu-card-emoji">🫓</span>
+                        <span class="menu-card-tag tag-chef">Chef's Pick</span>
+                    </div>
+                    <h3>Daal Baati Churma</h3>
+                    <p>Authentic Rajasthani hard wheat rolls with panchmel dal and sweet churma — a royal feast</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">₹320</span>
+                        <div class="menu-card-veg"></div>
+                    </div>
+                </div>
+                <div class="menu-card animate-on-scroll" data-category="south">
+                    <div class="menu-card-header">
+                        <span class="menu-card-emoji">🥞</span>
+                        <span class="menu-card-tag tag-popular">⭐ Popular</span>
+                    </div>
+                    <h3>Special Masala Dosa</h3>
+                    <p>Crispy rice and lentil crepe filled with spiced potato filling, served with sambar and chutney</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">₹150</span>
+                        <div class="menu-card-veg"></div>
+                    </div>
+                </div>
+                <div class="menu-card animate-on-scroll" data-category="chinese">
+                    <div class="menu-card-header">
+                        <span class="menu-card-emoji">🍜</span>
+                        <span class="menu-card-tag tag-new">🆕 New</span>
+                    </div>
+                    <h3>Schezwan Noodles</h3>
+                    <p>Stir-fried hakka noodles tossed with vegetables in fiery schezwan sauce</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">₹220</span>
+                        <div class="menu-card-veg"></div>
+                    </div>
+                </div>
+                <div class="menu-card animate-on-scroll" data-category="north">
+                    <div class="menu-card-header">
+                        <span class="menu-card-emoji">🍲</span>
+                        <span class="menu-card-tag tag-popular">⭐ Popular</span>
+                    </div>
+                    <h3>North Indian Thali</h3>
+                    <p>Complete meal with dal, sabzi, raita, roti, rice, papad, pickle, and dessert</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">₹350</span>
+                        <div class="menu-card-veg"></div>
+                    </div>
+                </div>
+                <div class="menu-card animate-on-scroll" data-category="continental">
+                    <div class="menu-card-header">
+                        <span class="menu-card-emoji">🍝</span>
+                        <span class="menu-card-tag tag-chef">Chef's Pick</span>
+                    </div>
+                    <h3>Creamy Pasta Alfredo</h3>
+                    <p>Al dente pasta in rich, creamy white sauce with sautéed mushrooms and herbs</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">₹260</span>
+                        <div class="menu-card-veg"></div>
+                    </div>
+                </div>
+                <div class="menu-card animate-on-scroll" data-category="south">
+                    <div class="menu-card-header">
+                        <span class="menu-card-emoji">🍚</span>
+                        <span class="menu-card-tag tag-chef">Chef's Pick</span>
+                    </div>
+                    <h3>South Indian Meals</h3>
+                    <p>Traditional unlimited meals with rice, sambar, rasam, kootu, poriyal, and more</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">₹200</span>
+                        <div class="menu-card-veg"></div>
+                    </div>
+                </div>
+                <div class="menu-card animate-on-scroll" data-category="chinese">
+                    <div class="menu-card-header">
+                        <span class="menu-card-emoji">🥟</span>
+                        <span class="menu-card-tag tag-popular">⭐ Popular</span>
+                    </div>
+                    <h3>Paneer Manchurian</h3>
+                    <p>Crispy paneer tossed in tangy, spicy Manchurian sauce with peppers and onions</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">₹240</span>
+                        <div class="menu-card-veg"></div>
+                    </div>
+                </div>
+                <div class="menu-card animate-on-scroll" data-category="beverages">
+                    <div class="menu-card-header">
+                        <span class="menu-card-emoji">🥤</span>
+                        <span class="menu-card-tag tag-new">🆕 New</span>
+                    </div>
+                    <h3>Fresh Fruit Smoothies</h3>
+                    <p>Blended seasonal fruits with yogurt or milk — mango, strawberry, or mixed fruit</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">₹150</span>
+                        <div class="menu-card-veg"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-note animate-on-scroll">
+                <p>💡 <strong>Jain food</strong> and <strong>Vegan options</strong> are available on request. Our kitchen is <strong>100% Pure Vegetarian</strong>. Average cost: <strong>₹1,000 for two</strong>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialties Section -->
+    <section class="specialties">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-label">Chef's Specials</span>
+                <h2 class="section-title">Signature Creations</h2>
+                <p class="section-subtitle">Our most loved dishes, crafted with passion and perfection</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="specialties-grid">
+                <div class="specialty-card animate-on-scroll">
+                    <div class="specialty-card-image">🫕</div>
+                    <div class="specialty-card-content">
+                        <h3>Midnight Special Thali</h3>
+                        <p>An elaborate spread of our finest dishes, perfect for late-night feasting with family</p>
+                        <span class="price">₹450</span>
+                    </div>
+                </div>
+                <div class="specialty-card animate-on-scroll">
+                    <div class="specialty-card-image">🧈</div>
+                    <div class="specialty-card-content">
+                        <h3>Rajasthani Daal Baati</h3>
+                        <p>Authentic recipe with pure ghee, served with traditional panchmel dal and churma</p>
+                        <span class="price">₹320</span>
+                    </div>
+                </div>
+                <div class="specialty-card animate-on-scroll">
+                    <div class="specialty-card-image">🍨</div>
+                    <div class="specialty-card-content">
+                        <h3>Dessert Platter</h3>
+                        <p>Gulab Jamun, Rasmalai, Jalebi & Ice Cream — the sweetest way to end your meal</p>
+                        <span class="price">₹250</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-label">Testimonials</span>
+                <h2 class="section-title">What Our Guests Say</h2>
+                <p class="section-subtitle">Real reviews from our beloved customers</p>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="reviews-stats animate-on-scroll">
+                <div class="review-stat">
+                    <div class="number">4.6</div>
+                    <div class="stars">★★★★★</div>
+                    <div class="label">Google Rating</div>
+                </div>
+                <div class="review-stat-divider"></div>
+                <div class="review-stat">
+                    <div class="number">106+</div>
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <div class="label">Total Reviews</div>
+                </div>
+                <div class="review-stat-divider"></div>
+                <div class="review-stat">
+                    <div class="number">4.1</div>
+                    <div class="stars">★★★★☆</div>
+                    <div class="label">Zomato Rating</div>
+                </div>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card animate-on-scroll">
+                    <span class="review-card-quote">"</span>
+                    <div class="review-card-header">
+                        <div class="review-avatar">DJ</div>
+                        <div class="review-info">
+                            <h4>Dj Raj</h4>
+                            <span class="time">5 months ago</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                    <p>Visited this restaurant today with my friends, and honestly, it was such a great experience! The ambience is absolutely wonderful — cozy, vibrant, and perfect for spending time with friends or family.</p>
+                </div>
+                <div class="review-card animate-on-scroll">
+                    <span class="review-card-quote">"</span>
+                    <div class="review-card-header">
+                        <div class="review-avatar">AV</div>
+                        <div class="review-info">
+                            <h4>Aki Venkat</h4>
+                            <span class="time">1 month ago</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                    <p>Completely different experience and the foods tastes really really yummy!!! A must visit shop, pure vegetarian, and taste top notch.</p>
+                </div>
+                <div class="review-card animate-on-scroll">
+                    <span class="review-card-quote">"</span>
+                    <div class="review-card-header">
+                        <div class="review-avatar">RB</div>
+                        <div class="review-info">
+                            <h4>Ram B</h4>
+                            <span class="time">1 month ago</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                    <p>Mind. BLOWN. Absolutely delicious food... Special shout out to Jai Singh ji for a lovely and beautiful experience. Dishes to die for!</p>
+                </div>
+                <div class="review-card animate-on-scroll">
+                    <span class="review-card-quote">"</span>
+                    <div class="review-card-header">
+                        <div class="review-avatar">MJ</div>
+                        <div class="review-info">
+                            <h4>Mayur Joshi</h4>
+                            <span class="time">5 months ago</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                    <p>Food is best & staff cooperation is also best. Mr.Jaysingh manages things with humble nature. Must visit specially if coming from north side & east side!</p>
+                </div>
+                <div class="review-card animate-on-scroll">
+                    <span class="review-card-quote">"</span>
+                    <div class="review-card-header">
+                        <div class="review-avatar">SP</div>
+                        <div class="review-info">
+                            <h4>Satish Patolia</h4>
+                            <span class="time">7 months ago</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                    <p>They prepared the Daal Baati and served us specially. The taste was authentic. At this price, the quality they're offering is unbeatable.</p>
+                </div>
+                <div class="review-card animate-on-scroll">
+                    <span class="review-card-quote">"</span>
+                    <div class="review-card-header">
+                        <div class="review-avatar">KP</div>
+                        <div class="review-info">
+                            <h4>Khushi Purohit</h4>
+                            <span class="time">7 months ago</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                    <p>Very nice food 😋 good price. Food taste is super and good service. Will definitely come again!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section class="offers" id="offers">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-label">Special Offers</span>
+                <h2 class="section-title">Exclusive Deals For You</h2>
+                <p class="section-subtitle">Save more while enjoying the finest vegetarian cuisine</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="offers-grid">
+                <div class="offer-card animate-on-scroll">
+                    <div class="offer-icon">🏷️</div>
+                    <div class="offer-content">
+                        <h3>Flat 10% Off on Total Bill</h3>
+                        <p>Walk-in offer — Pay via Swiggy app to avail</p>
+                        <span class="offer-code">WALK-IN</span>
+                    </div>
+                </div>
+                <div class="offer-card animate-on-scroll">
+                    <div class="offer-icon">💳</div>
+                    <div class="offer-content">
+                        <h3>Flat 10% Cashback</h3>
+                        <p>On orders above ₹249</p>
+                        <span class="offer-code">AUTO-APPLIED</span>
+                    </div>
+                </div>
+                <div class="offer-card animate-on-scroll">
+                    <div class="offer-icon">🏦</div>
+                    <div class="offer-content">
+                        <h3>10% Off up to ₹500</h3>
+                        <p>On orders above ₹3,500 with HDFC cards</p>
+                        <span class="offer-code">HDFCINFINIA</span>
+                    </div>
+                </div>
+                <div class="offer-card animate-on-scroll">
+                    <div class="offer-icon">💰</div>
+                    <div class="offer-content">
+                        <h3>FLAT ₹200 Off</h3>
+                        <p>On orders above ₹2,000 with HDFC cards</p>
+                        <span class="offer-code">HDFCCARDS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-label">Dine With Us</span>
+                <h2 class="section-title">Service Options</h2>
+                <p class="section-subtitle">Multiple ways to enjoy our food — your way</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="info-grid">
+                <div class="info-card animate-on-scroll">
+                    <div class="info-card-icon">🍽️</div>
+                    <h3>Dine-In</h3>
+                    <p>Enjoy a cozy, vibrant ambiance with <span class="highlight-text">table service</span>. Perfect for family dinners, solo dining, or gatherings with friends. <span class="highlight-text">Indoor seating</span> available.</p>
+                </div>
+                <div class="info-card animate-on-scroll">
+                    <div class="info-card-icon">🛵</div>
+                    <h3>Delivery</h3>
+                    <p>Can't make it? Order online and enjoy our delicious food at home. Available through <span class="highlight-text">multiple delivery platforms</span>. Same great taste, delivered to your door.</p>
+                </div>
+                <div class="info-card animate-on-scroll">
+                    <div class="info-card-icon">📦</div>
+                    <h3>Takeaway</h3>
+                    <p>On the go? Place your order and pick it up freshly packed. <span class="highlight-text">Quick bites</span> and <span class="highlight-text">full meals</span> ready in minutes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section class="amenities">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-label">Facilities</span>
+                <h2 class="section-title">Everything You Need</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="amenities-grid">
+                <div class="amenity-item animate-on-scroll">
+                    <div class="icon">📶</div>
+                    <span>Free Wi-Fi</span>
+                </div>
+                <div class="amenity-item animate-on-scroll">
+                    <div class="icon">🅿️</div>
+                    <span>Free Parking</span>
+                </div>
+                <div class="amenity-item animate-on-scroll">
+                    <div class="icon">🎵</div>
+                    <span>Live Music</span>
+                </div>
+                <div class="amenity-item animate-on-scroll">
+                    <div class="icon">👨‍👩‍👧‍👦</div>
+                    <span>Family Friendly</span>
+                </div>
+                <div class="amenity-item animate-on-scroll">
+                    <div class="icon">💳</div>
+                    <span>All Cards Accepted</span>
+                </div>
+                <div class="amenity-item animate-on-scroll">
+                    <div class="icon">📱</div>
+                    <span>UPI / Google Pay</span>
+                </div>
+                <div class="amenity-item animate-on-scroll">
+                    <div class="icon">🚻</div>
+                    <span>Clean Restrooms</span>
+                </div>
+                <div class="amenity-item animate-on-scroll">
+                    <div class="icon">🐕</div>
+                    <span>Pet Friendly</span>
+                </div>
+                <div class="amenity-item animate-on-scroll">
+                    <div class="icon">👶</div>
+                    <span>Good for Kids</span>
+                </div>
+                <div class="amenity-item animate-on-scroll">
+                    <div class="icon">⚽</div>
+                    <span>Sports Screening</span>
+                </div>
+                <div class="amenity-item animate-on-scroll">
+                    <div class="icon">🌱</div>
+                    <span>Jain & Vegan</span>
+                </div>
+                <div class="amenity-item animate-on-scroll">
+                    <div class="icon">🎉</div>
+                    <span>Catering</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-label">Get in Touch</span>
+                <h2 class="section-title">Reserve Your Table</h2>
+                <p class="section-subtitle">Book your spot for an unforgettable dining experience</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info-card animate-on-scroll">
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">📍</div>
+                        <div class="contact-info-text">
+                            <h4>Location</h4>
+                            <p>381, Mint St, Sowcarpet, George Town, Chennai, Tamil Nadu 600001</p>
+                            <p style="margin-top: 5px; font-size: 0.8rem;">Also at: Plot No.5, Shop No.78/200, Singanna Chetty St, Chindatripet</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">🕐</div>
+                        <div class="contact-info-text">
+                            <h4>Opening Hours</h4>
+                            <p>Open Daily: 10:00 AM — 4:00 AM</p>
+                            <p style="color: #4ade80; font-weight: 600; margin-top: 3px;">● Currently Open</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">📞</div>
+                        <div class="contact-info-text">
+                            <h4>Phone</h4>
+                            <p>+91 98408 03624</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">💰</div>
+                        <div class="contact-info-text">
+                            <h4>Average Cost</h4>
+                            <p>₹1,000 for two people (approx.)</p>
+                            <p style="font-size: 0.8rem; margin-top: 3px;">Exclusive of applicable taxes</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">🗺️</div>
+                        <div class="contact-info-text">
+                            <h4>Plus Code</h4>
+                            <p>37VH+MR Chennai, Tamil Nadu</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form animate-on-scroll">
+                    <h3>📝 Make a Reservation</h3>
+<form id="reservationForm">
+    <div class="form-row">
+        <div class="form-group">
+            <input type="text" name="name" placeholder="Your Name" required>
+        </div>
+        <div class="form-group">
+            <input type="tel" name="phone" placeholder="Phone Number" required>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <input type="email" name="email" placeholder="Email Address">
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <input type="date" name="date" required>
+        </div>
+        <div class="form-group">
+            <input type="time" name="time" required>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <select name="guests" required>
+                <option value="" disabled selected>Number of Guests</option>
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+                <option value="6">6+ Guests</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <select name="meal">
+                <option value="" disabled selected>Meal Type</option>
+                <option value="breakfast">Breakfast</option>
+                <option value="lunch">Lunch</option>
+                <option value="dinner">Dinner</option>
+                <option value="late-night">Late Night</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <textarea name="message" placeholder="Special requests (Jain food, birthday setup, etc.)"></textarea>
+    </div>
+
+    <button type="submit" class="form-submit">Reserve Now →</button>
+</form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.2!2d80.2840!3d13.0930!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDA1JzM0LjgiTiA4MMKwMTcnMDIuNCJF!5e0!3m2!1sen!2sin!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="map-overlay">
+                <h3>📍 After Hours</h3>
+                <p>381, Mint St, Sowcarpet, George Town, Chennai — 600001</p>
+                <a href="https://maps.google.com/?q=After+Hours+Pure+Veg+Restaurant+Chennai" target="_blank">Get Directions →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">After <span>Hours</span></div>
+                    <p>Chennai's premier late-night pure vegetarian restaurant. Authentic North Indian, South Indian, Chinese & Continental cuisine served with love — open till 4 AM.</p>
+                    <div class="footer-social">
+                        <a href="#" title="Facebook">📘</a>
+                        <a href="#" title="Instagram">📸</a>
+                        <a href="#" title="Twitter">🐦</a>
+                        <a href="#" title="YouTube">📺</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                        <li><a href="#offers">Offers</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Cuisines</h4>
+                    <ul>
+                        <li><a href="#menu">North Indian</a></li>
+                        <li><a href="#menu">South Indian</a></li>
+                        <li><a href="#menu">Chinese</a></li>
+                        <li><a href="#menu">Continental</a></li>
+                        <li><a href="#menu">Beverages</a></li>
+                        <li><a href="#menu">Desserts</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Subscribe to get updates on new dishes, offers, and events.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Your email" required>
+                        <button type="submit">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 After Hours - Pure Veg Restaurant. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // Back to top
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Hamburger menu
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        });
+
+        function closeMobile() {
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Menu tabs
+        const menuTabs = document.querySelectorAll('.menu-tab');
+        const menuCards = document.querySelectorAll('.menu-card');
+
+        menuTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                menuTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const category = tab.dataset.tab;
+
+                menuCards.forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeInUp 0.5s ease forwards';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('animated');
+                    }, index * 100);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Reservation form
+        document.getElementById('reservationForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('🎉 Reservation request sent! We\'ll confirm shortly.');
+            e.target.reset();
+        });
+
+        // Newsletter form
+        document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('📧 You\'re subscribed! Welcome to the After Hours family.');
+            e.target.reset();
+        });
+
+        // Counter animation for stats
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const isDecimal = target % 1 !== 0;
+            const increment = target / (duration / 16);
+
+            function update() {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = isDecimal ? target.toFixed(1) : target + '+';
+                    return;
+                }
+                element.textContent = isDecimal ? start.toFixed(1) : Math.floor(start) + '+';
+                requestAnimationFrame(update);
+            }
+
+            update();
+        }
+
+        // Animate counters when they come into view
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const numbers = entry.target.querySelectorAll('.number');
+                    numbers.forEach(num => {
+                        const text = num.textContent;
+                        const value = parseFloat(text);
+                        if (!isNaN(value)) {
+                            animateCounter(num, value);
+                        }
+                    });
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.reviews-stats');
+        if (statsSection) {
+            counterObserver.observe(statsSection);
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    const navHeight = navbar.offsetHeight;
+                    const targetPosition = target.offsetTop - navHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Active nav link highlighting
+        const sections = document.querySelectorAll('section[id]');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.style.color = '';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.color = 'var(--accent)';
+                }
+            });
+        });
+
+        // Parallax effect for hero floating elements
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            document.querySelectorAll('.hero-floating').forEach((el, i) => {
+                const speed = 0.1 + (i * 0.05);
+                el.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        
+    </script>
+
+    <script>
+const form = document.getElementById("reservationForm");
+const toast = document.getElementById("toast");
+const toastMsg = document.getElementById("toast-message");
+
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+
+    try {
+        await fetch("https://hooks.zapier.com/hooks/catch/26965642/unycuy6/", {
+            method: "POST",
+            body: formData
+        });
+
+        showToast("✅ Table booked successfully!");
+        form.reset();
+
+    } catch (err) {
+        showToast("❌ Network error");
+    }
+});
+
+function showToast(msg) {
+    toastMsg.innerText = msg;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000);
+}
+</script>
+
+
+</body>
+</html>
